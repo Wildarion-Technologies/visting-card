@@ -1,4 +1,4 @@
-const CACHE_NAME = 'wildarion-card-v3';
+const CACHE_NAME = 'wildarion-card-v4';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
