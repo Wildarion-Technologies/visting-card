@@ -6,7 +6,7 @@
 
 **Official digital visiting card for Wildarion Technologies.**
 
-[Open Contact Card](https://wildarion-technologies.github.io/visting-card/) · [Company Website](https://wildarion-technologies.github.io/wildarion/) · [GitHub Organization](https://github.com/Wildarion-Technologies)
+[Open Contact Card](https://wildarion-technologies.github.io/visting-card/) · [Company Website](https://wildarion.netlify.app/) · [Mirror](https://wildarion-technologies.github.io/wildarion/) · [GitHub Organization](https://github.com/Wildarion-Technologies)
 
 </div>
 
@@ -23,5 +23,5 @@
 - **WhatsApp Direct:** `+91 94459 30434`
 - **Phone Lines:** `+91 94459 30434` · `+91 91509 30434`
 - **Email:** `wildarion.team@gmail.com`
-- **Website:** `https://wildarion-technologies.github.io/wildarion/`
+- **Website:** `https://wildarion.netlify.app/` *(auto-failover to `https://wildarion-technologies.github.io/wildarion/` on 404)*
 - **Save Contact (`.vcf`):** One-click vCard download (`Wildarion-Technologies.vcf`)

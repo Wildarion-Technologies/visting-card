@@ -7,7 +7,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none';"
+    content="default-src 'self'; img-src 'self' data: https://wildarion.netlify.app; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; worker-src 'self'; connect-src 'self' https://wildarion-technologies.github.io; base-uri 'self'; form-action 'none'; object-src 'none';"
   />
   <meta name="description" content="Connect with Wildarion Technologies. Chat on WhatsApp, call, email, visit our website, or save our contact." />
   <title>Wildarion Technologies — Contact</title>
@@ -474,7 +474,7 @@
         <span class="btn__arrow" aria-hidden="true">↗</span>
       </a>
 
-      <a class="btn" href="https://wildarion-technologies.github.io/wildarion/" target="_blank" rel="noopener">
+      <a class="btn" id="websiteLink" href="https://wildarion.netlify.app/" target="_blank" rel="noopener">
         <span class="btn__left">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="10" />
@@ -483,7 +483,7 @@
           </svg>
           <span class="btn__text">
             <span class="btn__label">Website</span>
-            <span class="btn__value">wildarion-technologies.github.io/wildarion</span>
+            <span class="btn__value" id="websiteValue">wildarion.netlify.app</span>
           </span>
         </span>
         <span class="btn__arrow" aria-hidden="true">↗</span>
@@ -541,6 +541,69 @@
       true
     );
 
+    const SITE_PRIMARY = 'https://wildarion.netlify.app/';
+    const SITE_FALLBACK = 'https://wildarion-technologies.github.io/wildarion/';
+    let activeSiteUrl = SITE_PRIMARY;
+
+    const websiteLink = document.getElementById('websiteLink');
+    const websiteValue = document.getElementById('websiteValue');
+
+    function setActiveSite(url) {
+      activeSiteUrl = url;
+      websiteLink.href = url;
+      websiteValue.textContent = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    }
+
+    function checkImageUrl(probeUrl, timeoutMs = 2500) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        let done = false;
+        const finish = (ok) => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          img.onload = null;
+          img.onerror = null;
+          resolve(ok);
+        };
+        const timer = setTimeout(() => finish(false), timeoutMs);
+        img.onload = () => finish(true);
+        img.onerror = () => finish(false);
+        img.src = probeUrl + (probeUrl.includes('?') ? '&' : '?') + '_cb=' + Date.now();
+      });
+    }
+
+    async function checkCorsHead(url, timeoutMs = 2500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { method: 'HEAD', mode: 'cors', cache: 'no-store', signal: controller.signal });
+        return res.ok;
+      } catch {
+        return false;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function resolveLiveWebsite() {
+      const [netlifyOk, ghOk] = await Promise.all([
+        checkImageUrl('https://wildarion.netlify.app/assets/images/logo.png'),
+        checkCorsHead(SITE_FALLBACK),
+      ]);
+      if (netlifyOk) {
+        setActiveSite(SITE_PRIMARY);
+      } else if (ghOk) {
+        setActiveSite(SITE_FALLBACK);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => setTimeout(resolveLiveWebsite, 0));
+    } else {
+      setTimeout(resolveLiveWebsite, 0);
+    }
+
     document.getElementById('saveContact').addEventListener('click', () => {
       const vcard = [
         'BEGIN:VCARD',
@@ -550,7 +613,7 @@
         'TEL;TYPE=WORK,VOICE:+919445930434',
         'TEL;TYPE=CELL,VOICE:+919150930434',
         'EMAIL;TYPE=WORK:wildarion.team@gmail.com',
-        'URL:https://wildarion-technologies.github.io/wildarion/',
+        'URL:' + activeSiteUrl,
         'ADR;TYPE=WORK:;;No. 18, Varriyar Street, Indra Nagar, Poonthotham, Velapadi;Vellore;Tamil Nadu;632001;India',
         'END:VCARD',
       ].join('\r\n');
