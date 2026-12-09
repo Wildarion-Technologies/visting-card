@@ -7,24 +7,22 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none';"
+    content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none';"
   />
   <meta name="description" content="Connect with Wildarion Technologies. Chat on WhatsApp, call, email, visit our website, or save our contact." />
   <title>Wildarion Technologies — Contact</title>
-  <link rel="icon" type="image/png" href="./assets/logo.png" />
-  <link rel="apple-touch-icon" href="./assets/logo.png" />
+  <link rel="icon" type="image/png" href="./assets/logo-icon.png" />
+  <link rel="apple-touch-icon" href="./assets/logo-icon.png" />
+  <link rel="preload" as="image" href="./assets/logo-icon.png" />
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/CabinetGrotesk-400.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/CabinetGrotesk-700.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/CabinetGrotesk-900.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/Baila-Regular.woff2" crossorigin />
   <style>
     @font-face {
       font-family: "Cabinet Grotesk";
       src: url("./assets/fonts/CabinetGrotesk-400.woff2") format("woff2");
       font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "Cabinet Grotesk";
-      src: url("./assets/fonts/CabinetGrotesk-500.woff2") format("woff2");
-      font-weight: 500;
       font-style: normal;
       font-display: swap;
     }
@@ -68,15 +66,26 @@
       --f-baila: "Baila", Georgia, serif;
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
+    html {
+      width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
     body {
+      width: 100%;
       min-height: 100vh;
-      padding: 28px 16px;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      padding: max(20px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -90,26 +99,32 @@
     }
 
     .card {
-      width: min(100%, 468px);
+      width: 100%;
+      max-width: 460px;
+      min-width: 0;
+      margin: auto;
       background: var(--ink);
       border: 1px solid var(--line);
       border-radius: 24px;
-      padding: 28px 24px 22px;
+      padding: 26px 22px 20px;
       box-shadow: 0 28px 80px rgba(0, 0, 0, 0.52);
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding-bottom: 20px;
+      min-width: 0;
+      padding-bottom: 18px;
       border-bottom: 1px solid var(--line);
     }
 
     .brand__logo {
-      width: 54px;
-      height: 54px;
-      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      flex: 0 0 52px;
       border-radius: 14px;
       background: #ffffff;
       padding: 4px;
@@ -126,6 +141,11 @@
       display: block;
     }
 
+    .brand__meta {
+      min-width: 0;
+      flex: 1 1 0;
+    }
+
     .brand__title {
       display: flex;
       align-items: center;
@@ -138,19 +158,20 @@
 
     .brand__sub {
       margin-top: 4px;
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.14em;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--txt-3);
+      line-height: 1.3;
     }
 
     .hero {
-      padding: 22px 0 20px;
+      padding: 20px 0 18px;
     }
 
     .hero__kicker {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -159,9 +180,9 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.75rem, 6vw, 2.25rem);
-      font-weight: 800;
-      line-height: 1.05;
+      font-size: clamp(1.75rem, 6vw, 2.2rem);
+      font-weight: 900;
+      line-height: 1.06;
       letter-spacing: -0.025em;
     }
 
@@ -172,14 +193,17 @@
 
     .hero p {
       margin-top: 10px;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       line-height: 1.5;
       color: var(--txt-2);
     }
 
     .actions {
-      display: grid;
+      display: flex;
+      flex-direction: column;
       gap: 10px;
+      width: 100%;
+      min-width: 0;
     }
 
     a.btn,
@@ -189,8 +213,10 @@
       justify-content: space-between;
       gap: 12px;
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       min-height: 52px;
-      padding: 12px 16px;
+      padding: 12px 15px;
       border-radius: 14px;
       border: 1px solid var(--line);
       background: var(--ink-2);
@@ -200,6 +226,7 @@
       font-weight: 700;
       text-decoration: none;
       cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
       transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
     }
 
@@ -209,12 +236,17 @@
       border-color: var(--line-2);
     }
 
+    a.btn:active,
+    button.btn:active {
+      transform: scale(0.99);
+    }
+
     a.btn--primary {
       background: var(--papaye);
       border-color: var(--papaye);
       color: var(--encre);
       border-radius: 999px;
-      padding: 13px 20px;
+      padding: 12px 18px;
     }
 
     a.btn--primary:hover {
@@ -227,7 +259,7 @@
       border-color: var(--papier);
       color: var(--encre);
       border-radius: 999px;
-      padding: 13px 20px;
+      padding: 12px 18px;
       margin-top: 4px;
     }
 
@@ -240,7 +272,13 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      flex: 1 1 0;
       min-width: 0;
+      overflow: hidden;
+    }
+
+    .btn__left svg {
+      flex: 0 0 auto;
     }
 
     .btn__text {
@@ -248,36 +286,40 @@
       flex-direction: column;
       align-items: flex-start;
       text-align: left;
+      flex: 1 1 0;
       min-width: 0;
+      overflow: hidden;
     }
 
     .btn__label {
-      font-size: 0.7rem;
-      font-weight: 600;
+      font-size: 0.68rem;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      opacity: 0.66;
-      line-height: 1.1;
+      opacity: 0.68;
+      line-height: 1.15;
       margin-bottom: 2px;
     }
 
     .btn__value {
-      font-size: 0.94rem;
+      display: block;
+      width: 100%;
+      font-size: 0.92rem;
       font-weight: 700;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 100%;
     }
 
     .btn__arrow {
-      flex-shrink: 0;
-      opacity: 0.75;
+      flex: 0 0 auto;
+      opacity: 0.78;
+      font-size: 1rem;
     }
 
     .section-label {
-      margin: 18px 0 8px;
-      font-size: 0.7rem;
+      margin: 14px 0 4px;
+      font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -285,15 +327,15 @@
     }
 
     footer {
-      margin-top: 22px;
+      margin-top: 20px;
       padding-top: 16px;
       border-top: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       color: var(--txt-3);
     }
 
@@ -315,14 +357,40 @@
       line-height: 1;
     }
 
-    @media (max-width: 380px) {
+    @media (max-width: 440px) {
       .card {
-        padding: 22px 16px 18px;
+        padding: 20px 16px 18px;
         border-radius: 20px;
+      }
+      .brand {
+        gap: 12px;
+        padding-bottom: 16px;
       }
       .brand__logo {
         width: 46px;
         height: 46px;
+        flex-basis: 46px;
+        border-radius: 12px;
+      }
+      .brand__sub {
+        font-size: 0.64rem;
+        letter-spacing: 0.09em;
+      }
+      .hero {
+        padding: 18px 0 16px;
+      }
+      a.btn,
+      button.btn {
+        padding: 11px 14px;
+      }
+      a.btn--primary,
+      button.btn--paper {
+        padding: 11px 16px;
+      }
+      footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
       }
     }
   </style>
@@ -331,9 +399,9 @@
   <main class="card">
     <header class="brand">
       <div class="brand__logo">
-        <img src="./assets/logo.png" alt="Wildarion Technologies logo" />
+        <img src="./assets/logo-icon.png" alt="Wildarion Technologies logo" width="52" height="52" decoding="async" fetchpriority="high" />
       </div>
-      <div>
+      <div class="brand__meta">
         <div class="brand__title">
           WILDARION
           <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
@@ -346,7 +414,7 @@
 
     <section class="hero">
       <p class="hero__kicker">Official Contact Card</p>
-      <h1>Let’s <span class="baila">connect</span><span class="star" aria-hidden="true"> ✦</span></h1>
+      <h1>Let’s <span class="baila">connect</span> <span class="star" aria-hidden="true">✦</span></h1>
       <p>Engineering Intelligence. Building What’s Next — reach our Vellore team directly.</p>
     </section>
 
@@ -450,6 +518,12 @@
   </main>
 
   <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
     document.addEventListener('contextmenu', (e) => e.preventDefault());
     window.addEventListener(
       'keydown',
